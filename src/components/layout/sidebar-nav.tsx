@@ -21,7 +21,7 @@ import {
   Trophy,
   UserCircle,
 } from 'lucide-react';
-import {EcoNudgeLogo} from '../icons';
+import {RehabitLogo} from '../icons';
 import {Button} from '../ui/button';
 
 const navItems = [
@@ -46,9 +46,9 @@ export function SidebarNav() {
         <div className="flex items-center justify-between">
           <Button variant="ghost" asChild className="p-1 h-auto">
             <Link href="/" className="flex items-center gap-2">
-              <EcoNudgeLogo className="size-6 text-primary" />
+              <RehabitLogo className="size-6 text-primary" />
               <span className="text-lg font-semibold tracking-tight">
-                EcoNudge
+                Rehabit
               </span>
             </Link>
           </Button>

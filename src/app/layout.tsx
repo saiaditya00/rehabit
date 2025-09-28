@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { FirebaseProvider } from "@/lib/firebase/client";
 
 export const metadata: Metadata = {
-  title: "EcoNudge",
+  title: "Rehabit",
   description:
     "Get personalized nudges to live a more sustainable lifestyle.",
 };
