@@ -29,7 +29,7 @@ const navItems = [
   {href: '/challenges', label: 'Challenges', icon: Target},
   {href: '/impact', label: 'My Impact', icon: Trophy},
   {href: '/community', label: 'Community', icon: HeartHandshake},
-  {href: '/chatbot', label: 'AI Chatbot', icon: Bot},
+  {href: '/chatbot', label: 'AI Coach', icon: Bot},
 ];
 
 const bottomNavItems = [

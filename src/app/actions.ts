@@ -8,6 +8,7 @@ import {
   customizeCommunicationStyle,
   CustomizeCommunicationStyleOutput,
 } from "@/ai/flows/customize-communication-style";
+import { chat, ChatInput } from "@/ai/flows/chatbot";
 
 export async function getNudgeAction(): Promise<PersonalizedNudgesOutput> {
   // In a real app, this data would be fetched from user's actual services
@@ -46,5 +47,18 @@ export async function getPersonalizationAction(
       personalizedMessage: "Oops!",
       impactExplanation: `Could not generate a message in the ${style} style right now.`,
     };
+  }
+}
+
+export async function getChatbotResponse(
+  history: ChatInput["history"],
+  message: string
+) {
+  try {
+    const response = await chat({ history, message });
+    return response;
+  } catch (error) {
+    console.error(error);
+    return "I'm sorry, I'm having trouble connecting to my brain right now. Please try again in a moment.";
   }
 }
