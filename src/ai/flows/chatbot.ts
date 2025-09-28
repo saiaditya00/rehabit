@@ -9,6 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {Message, Role} from 'genkit/content';
 import {z} from 'genkit';
 
 const MessageSchema = z.object({
@@ -38,13 +39,15 @@ const chatFlow = ai.defineFlow(
     const {history, message} = input;
     const model = ai.model('googleai/gemini-2.5-flash');
 
+    const conversationHistory: Message[] = history.map(msg => ({
+      role: msg.role as Role,
+      content: [{text: msg.content}],
+    }));
+
     const response = await ai.generate({
       model,
-      prompt: `You are an AI sustainability coach. Your goal is to provide helpful and friendly advice on living a more sustainable lifestyle. Keep your responses concise and encouraging. Here is the conversation history:`,
-      history: history.map(msg => ({
-        role: msg.role,
-        content: [{text: msg.content}],
-      })),
+      system: `You are an AI sustainability coach. Your goal is to provide helpful and friendly advice on living a more sustainable lifestyle. Keep your responses concise and encouraging.`,
+      history: conversationHistory,
       prompt: message,
     });
 
