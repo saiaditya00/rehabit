@@ -29,15 +29,6 @@ export default function ChatbotPage() {
       content:
         "Hello! I'm your AI Sustainability Coach. How can I help you on your eco-journey today?",
     },
-    {
-      role: 'user',
-      content: 'What are some easy ways to reduce my water usage at home?',
-    },
-    {
-      role: 'model',
-      content:
-        "Great question! You can start by taking shorter showers, turning off the tap while brushing your teeth, and only running the dishwasher with a full load. Every drop counts!",
-    },
   ]);
   const [input, setInput] = useState('');
   const [isPending, startTransition] = useTransition();
