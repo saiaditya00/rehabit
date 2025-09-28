@@ -9,7 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {Message, Role} from 'genkit/content';
+import {Message} from 'genkit/content';
 import {z} from 'genkit';
 
 const MessageSchema = z.object({
@@ -40,7 +40,7 @@ const chatFlow = ai.defineFlow(
     const model = ai.model('googleai/gemini-2.5-flash');
 
     const conversationHistory: Message[] = history.map(msg => ({
-      role: msg.role as Role,
+      role: msg.role,
       content: [{text: msg.content}],
     }));
 
