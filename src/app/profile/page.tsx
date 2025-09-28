@@ -1,3 +1,4 @@
+import DataSources from "@/components/profile/data-sources";
 import PersonalizationTool from "@/components/profile/personalization-tool";
 import UserProfile from "@/components/profile/user-profile";
 
@@ -19,6 +20,7 @@ export default function ProfilePage() {
           <PersonalizationTool />
         </div>
       </div>
+      <DataSources />
     </div>
   );
 }
