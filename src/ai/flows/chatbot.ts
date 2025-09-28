@@ -36,34 +36,22 @@ const chatFlow = ai.defineFlow(
   },
   async input => {
     const { history, message } = input;
-    const model = ai.model('googleai/gemini-2.5-flash');
 
-    // Convert history into proper message objects
-    const conversationHistory: Message[] = [
-      {
-        role: 'system',
-        content: [
-          {
-            text: `You are an AI sustainability coach. 
+    const systemPrompt = `You are an AI sustainability coach. 
 - Be encouraging, practical, and positive. 
 - Respond directly to the user’s most recent message. 
-- Keep answers concise but tailored to their situation.`,
-          },
-        ],
-      },
-      ...history.map(msg => ({
-        role: msg.role === 'user' ? 'user' : 'assistant',
-        content: [{ text: msg.content }],
-      })),
-      {
-        role: 'user',
-        content: [{ text: message }],
-      },
-    ];
+- Keep answers concise but tailored to their situation.`;
+
+    const conversationHistory: Message[] = history.map(msg => ({
+      role: msg.role === 'user' ? 'user' : 'model',
+      content: [{ text: msg.content }],
+    }));
 
     const response = await ai.generate({
-      model,
+      model: 'googleai/gemini-2.5-flash',
+      system: systemPrompt,
       history: conversationHistory,
+      prompt: message,
     });
 
     return response.text.trim();
